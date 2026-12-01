@@ -31,6 +31,7 @@ Copia el nombre técnico o la URL completa para indicarle a un agente qué skill
 
 | Skill | ID técnico | Categoría | URL |
 | --- | --- | --- | --- |
+| Migración de CI/CD, preview y producción a Azure | `azure-cicd-migration` | DevOps y cloud | https://github.com/Digital-Media-Group/Skills-Master/tree/main/skills/devops-cloud/azure-cicd-migration |
 | Diseño de pipeline CI/CD | `ci-cd-pipeline-design` | DevOps y cloud | https://github.com/Digital-Media-Group/Skills-Master/tree/main/skills/devops-cloud/ci-cd-pipeline-design |
 | Revisión de arquitectura cloud | `cloud-architecture-review` | DevOps y cloud | https://github.com/Digital-Media-Group/Skills-Master/tree/main/skills/devops-cloud/cloud-architecture-review |
 | Contenerización de una aplicación web | `containerize-web-application` | DevOps y cloud | https://github.com/Digital-Media-Group/Skills-Master/tree/main/skills/devops-cloud/containerize-web-application |
