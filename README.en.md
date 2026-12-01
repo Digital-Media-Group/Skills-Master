@@ -31,6 +31,7 @@ Copy the technical ID or the full URL to tell an agent which skill to install: `
 
 | Skill | Technical ID | Category | URL |
 | --- | --- | --- | --- |
+| CI/CD, preview and production migration to Azure | `azure-cicd-migration` | DevOps and Cloud | https://github.com/Digital-Media-Group/Skills-Master/tree/main/skills/devops-cloud/azure-cicd-migration |
 | CI/CD Pipeline Design | `ci-cd-pipeline-design` | DevOps and Cloud | https://github.com/Digital-Media-Group/Skills-Master/tree/main/skills/devops-cloud/ci-cd-pipeline-design |
 | Cloud Architecture Review | `cloud-architecture-review` | DevOps and Cloud | https://github.com/Digital-Media-Group/Skills-Master/tree/main/skills/devops-cloud/cloud-architecture-review |
 | Containerize a Web Application | `containerize-web-application` | DevOps and Cloud | https://github.com/Digital-Media-Group/Skills-Master/tree/main/skills/devops-cloud/containerize-web-application |

@@ -1,0 +1,59 @@
+schemaVersion: 1
+id: azure-cicd-migration
+version: 0.1.0
+status: experimental
+category: devops-cloud
+name:
+  es: Migración de CI/CD, preview y producción a Azure
+  en: CI/CD, preview and production migration to Azure
+summary:
+  es: Ordena el traslado a Azure en tres etapas (CI/CD, preview, producción) con gates de evidencia, identidad sin MFA interactivo y dimensionado basado en medidas reales.
+  en: Sequences an Azure move in three stages (CI/CD, preview, production) with evidence gates, non-interactive identity and sizing from measured peaks.
+tags:
+  - azure
+  - github-actions
+  - self-hosted-runner
+  - container-apps
+  - preview
+  - production-cutover
+maintainers:
+  - community
+license: Apache-2.0
+locales:
+  - es
+  - en
+compatibility:
+  - universal
+  - claude-code
+  - openai-codex
+capabilities:
+  - files
+  - shell
+  - cloud
+  - credentials
+  - human-approval
+riskLevel: high
+inputs:
+  es:
+    - Inventario real del CI actual (orquestador, host del runner, límites y consumo medido).
+    - Suscripción, tenant y región de Azure, o la decisión de crearlos.
+    - Identidad de despliegue utilizable sin MFA interactivo.
+    - Presupuesto aprobado para el runner y para los entornos.
+  en:
+    - Real inventory of the current CI (orchestrator, runner host, limits and measured usage).
+    - Azure subscription, tenant and region, or the decision to create them.
+    - A deployment identity that works without interactive MFA.
+    - Approved budget for the runner and the environments.
+outputs:
+  es:
+    - Plan por fases con criterios de aceptación y evidencia por gate.
+    - Runner de CI dimensionado con su límite de memoria verificado dentro del job.
+    - Preview aislado en Azure Container Apps sin claves de cobro, correo ni storage.
+    - Procedimiento de producción con corte de DNS sujeto a autorización explícita.
+  en:
+    - Phased plan with acceptance criteria and evidence per gate.
+    - Sized CI runner with its memory limit verified from inside the job.
+    - Isolated preview on Azure Container Apps without payment, email or storage keys.
+    - Production procedure with DNS cutover subject to explicit approval.
+dependencies: []
+lastReviewed: 2026-12-01
