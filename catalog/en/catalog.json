@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "locale": "en",
-  "generatedAt": "2026-11-24T00:00:00.000Z",
+  "generatedAt": "2026-12-02T00:00:00.000Z",
   "categories": [
     {
       "id": "web-development",
@@ -88,6 +88,26 @@
       "title": "DevOps and Cloud",
       "description": "Continuous delivery, infrastructure, containers, observability, and cloud security.",
       "skills": [
+        {
+          "id": "azure-cicd-migration",
+          "name": "CI/CD, preview and production migration to Azure",
+          "summary": "Sequences an Azure move in three stages (CI/CD, preview, production) with evidence gates, non-interactive identity, a closed annual budget and elastic scaling sized from measured peaks.",
+          "version": "0.2.0",
+          "status": "experimental",
+          "riskLevel": "high",
+          "tags": [
+            "azure",
+            "github-actions",
+            "self-hosted-runner",
+            "container-apps",
+            "preview",
+            "production-cutover",
+            "budget",
+            "cost-control",
+            "elastic-scaling"
+          ],
+          "source": "../../skills/devops-cloud/azure-cicd-migration/locales/en/SKILL.md"
+        },
         {
           "id": "ci-cd-pipeline-design",
           "name": "CI/CD Pipeline Design",
