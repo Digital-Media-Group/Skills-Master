@@ -1,0 +1,50 @@
+schemaVersion: 1
+id: openship-cicd-delivery
+version: 0.1.0
+status: experimental
+category: devops-cloud
+name:
+  es: CI/CD de despliegue con Atlas y OpenShip
+  en: Deployment CI/CD with Atlas and OpenShip
+summary:
+  es: Pipeline de entrega en Atlas/OpenShip con gate de migraciones, migración con rol owner antes de la app, deploy por SHA, smoke y promoción a producción con aprobación humana, backup y rollback.
+  en: Delivery pipeline on Atlas/OpenShip with a migration gate, owner-role migrations before the app, SHA-pinned deploys, smoke checks, and human-approved production promotion with backup and rollback.
+tags:
+  - openship
+  - atlas
+  - ci-cd
+  - migrations
+  - deployment
+  - promotion
+  - rollback
+maintainers:
+  - Digital-Media-Group
+license: Apache-2.0
+locales:
+  - es
+compatibility:
+  - universal
+  - claude-code
+  - openai-codex
+capabilities:
+  - files
+  - cloud
+  - credentials
+riskLevel: high
+inputs:
+  es:
+    - Proyecto de OpenShip por entorno, servicio web/worker, base de datos y dominio verificados.
+    - Fuente Git, rama de trabajo y SHA exacto del candidato.
+    - Runner aislado para Actions y, si aplica, un gate de journal de migraciones.
+    - Credencial de migración con rol owner distinta de la credencial de runtime.
+    - Ventana, copia restaurable y plan de rollback antes de producción.
+outputs:
+  es:
+    - Deploy identificable por SHA y versión, con migraciones aplicadas antes de arrancar la app.
+    - Evidencia de smoke y QA por entorno.
+    - Promoción a producción con aprobación registrada y rollback disponible.
+dependencies:
+  - openship-actions-ci
+  - openship-project-environments
+  - ci-cd-pipeline-design
+lastReviewed: 2026-12-02
