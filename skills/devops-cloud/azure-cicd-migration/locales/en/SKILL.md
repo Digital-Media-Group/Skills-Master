@@ -86,6 +86,10 @@ declared done because something was deployed, but because it was proven.
    - Check that the template API accepts each property: for example,
      `cooldownPeriod` does not exist on the `Scale` type of
      `Microsoft.App/containerApps@2024-03-01`; the build rejects it with BCP037.
+   - Keep **one active revision** and `minReplicas=0` unless required: several
+     revisions with `minReplicas=1` can exhaust environment capacity and leave new
+     revisions stuck in `Activating`. If that happens, recreate the **app** (not the
+     environment) to clear the state; it is a minutes-long operation, not hours.
 9. **Choose the preview database deliberately.** Reuse the real preview database
    (or a branch of it), not an empty clone that only keeps the schema. Before
    migrating, create a restorable safety branch. Apply migrations as an explicit
@@ -96,10 +100,20 @@ declared done because something was deployed, but because it was proven.
     build stage do not reach the final container. A secret the build needs (for
     example, a captcha) must also be injected at runtime; otherwise the app starts
     and fails only on the route that uses it.
-11. **Check preview privacy.** A preview hosted on a provider without edge
-    protection is public even if the previous one looked private. Vercel's gate does
-    not travel with the application. Before sharing the URL, require an application
-    gate or an ingress restriction, and prove it with an anonymous request.
+11. **Protect the preview edge.** A preview hosted on a provider without edge
+    protection is public even if the previous one looked private; Vercel's gate does
+    not travel with the application. On Azure Container Apps use **Easy Auth with
+    Entra ID** (a single-tenant app registration and the
+    `/.auth/login/aad/callback` redirect). Details that matter:
+    - ACA answers **401** with `WWW-Authenticate` instead of redirecting. Testers
+      enter through `https://<fqdn>/.auth/login/aad`, or add an edge redirect; do not
+      promise a redirect the product does not perform.
+    - Exclude `/api/health` from the gate so the service can be verified.
+    - QA autologin, if present, is enabled **only after** the edge is verified (an
+      explicit flag) and never in production. Accounts per environment (separate QA
+      domain), password injected as a secret.
+    - Prove it with an anonymous request: `/` must return 401/302 and the login
+      endpoint 302 to the identity provider.
 12. **Prepare production only after the preview is certified.** Restorable copy,
     migrations as an explicit task with a single migrator, crons with their secret
     injected, and a rehearsed rollback. In production raise `minReplicas` to 1 if
@@ -120,6 +134,8 @@ declared done because something was deployed, but because it was proven.
   job finishes green on the candidate SHA.
 - The preview answers `/api/health`, authenticates a real account, returns identity
   from `/api/auth/me` and the browser matrix passes on the same SHA.
+- The edge is proven: anonymous `/` returns 401/302, `/.auth/login/aad` returns 302
+  to the identity provider, and `/api/health` stays reachable.
 - Migrations are applied exactly once; the database points at the right environment
   and a previous branch or backup exists.
 - An anonymous request proves the preview is not public (or the risk is documented
