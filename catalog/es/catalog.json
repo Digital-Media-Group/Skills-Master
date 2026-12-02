@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "locale": "es",
-  "generatedAt": "2026-11-24T00:00:00.000Z",
+  "generatedAt": "2026-12-02T00:00:00.000Z",
   "categories": [
     {
       "id": "web-development",
@@ -88,6 +88,26 @@
       "title": "DevOps y cloud",
       "description": "Entrega continua, infraestructura, contenedores, observabilidad y seguridad cloud.",
       "skills": [
+        {
+          "id": "azure-cicd-migration",
+          "name": "Migración de CI/CD, preview y producción a Azure",
+          "summary": "Ordena el traslado a Azure en tres etapas (CI/CD, preview, producción) con gates de evidencia, identidad sin MFA interactivo, presupuesto anual cerrado y escala elástica dimensionada con medidas reales.",
+          "version": "0.2.0",
+          "status": "experimental",
+          "riskLevel": "high",
+          "tags": [
+            "azure",
+            "github-actions",
+            "self-hosted-runner",
+            "container-apps",
+            "preview",
+            "production-cutover",
+            "budget",
+            "cost-control",
+            "elastic-scaling"
+          ],
+          "source": "../../skills/devops-cloud/azure-cicd-migration/locales/es/SKILL.md"
+        },
         {
           "id": "ci-cd-pipeline-design",
           "name": "Diseño de pipeline CI/CD",

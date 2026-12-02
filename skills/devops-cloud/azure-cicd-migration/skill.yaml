@@ -1,14 +1,14 @@
 schemaVersion: 1
 id: azure-cicd-migration
-version: 0.1.0
+version: 0.2.0
 status: experimental
 category: devops-cloud
 name:
   es: Migración de CI/CD, preview y producción a Azure
   en: CI/CD, preview and production migration to Azure
 summary:
-  es: Ordena el traslado a Azure en tres etapas (CI/CD, preview, producción) con gates de evidencia, identidad sin MFA interactivo y dimensionado basado en medidas reales.
-  en: Sequences an Azure move in three stages (CI/CD, preview, production) with evidence gates, non-interactive identity and sizing from measured peaks.
+  es: Ordena el traslado a Azure en tres etapas (CI/CD, preview, producción) con gates de evidencia, identidad sin MFA interactivo, presupuesto anual cerrado y escala elástica dimensionada con medidas reales.
+  en: Sequences an Azure move in three stages (CI/CD, preview, production) with evidence gates, non-interactive identity, a closed annual budget and elastic scaling sized from measured peaks.
 tags:
   - azure
   - github-actions
@@ -16,6 +16,9 @@ tags:
   - container-apps
   - preview
   - production-cutover
+  - budget
+  - cost-control
+  - elastic-scaling
 maintainers:
   - community
 license: Apache-2.0
@@ -38,22 +41,24 @@ inputs:
     - Inventario real del CI actual (orquestador, host del runner, límites y consumo medido).
     - Suscripción, tenant y región de Azure, o la decisión de crearlos.
     - Identidad de despliegue utilizable sin MFA interactivo.
-    - Presupuesto aprobado para el runner y para los entornos.
+    - Presupuesto anual máximo y patrón de tráfico (reposo, pico habitual y pico extremo).
   en:
     - Real inventory of the current CI (orchestrator, runner host, limits and measured usage).
     - Azure subscription, tenant and region, or the decision to create them.
     - A deployment identity that works without interactive MFA.
-    - Approved budget for the runner and the environments.
+    - Maximum annual budget and traffic pattern (idle, normal peak and extreme peak).
 outputs:
   es:
     - Plan por fases con criterios de aceptación y evidencia por gate.
-    - Runner de CI dimensionado con su límite de memoria verificado dentro del job.
-    - Preview aislado en Azure Container Apps sin claves de cobro, correo ni storage.
+    - Modelo de coste con proyección anual por debajo del techo y precios reproducibles.
+    - CI/CD elástico (tareas de registro y ejecuciones con escala a cero) con su límite de memoria verificado dentro del job.
+    - Preview aislado en Azure Container Apps con escala elástica, tope de réplicas y sin claves de cobro, correo ni storage.
     - Procedimiento de producción con corte de DNS sujeto a autorización explícita.
   en:
     - Phased plan with acceptance criteria and evidence per gate.
-    - Sized CI runner with its memory limit verified from inside the job.
-    - Isolated preview on Azure Container Apps without payment, email or storage keys.
+    - Cost model with an annual projection below the ceiling and reproducible rates.
+    - Elastic CI/CD (registry tasks and scale-to-zero executions) with its memory limit verified from inside the job.
+    - Isolated preview on Azure Container Apps with elastic scaling, a replica cap and no payment, email or storage keys.
     - Production procedure with DNS cutover subject to explicit approval.
 dependencies: []
-lastReviewed: 2026-12-01
+lastReviewed: 2026-12-02
