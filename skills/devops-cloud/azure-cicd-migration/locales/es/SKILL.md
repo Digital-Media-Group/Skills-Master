@@ -89,6 +89,10 @@ evidencia; ninguna se declara terminada por haber desplegado, sino por haber pro
    - Comprueba que la API de la plantilla acepta cada propiedad: por ejemplo,
      `cooldownPeriod` no existe en el tipo `Scale` de
      `Microsoft.App/containerApps@2024-03-01`; el build lo rechaza con BCP037.
+   - Mantén **una sola revisión activa** y `minReplicas=0` salvo necesidad: varias
+     revisiones con `minReplicas=1` pueden agotar la capacidad del entorno y dejar
+     las nuevas en `Activating` para siempre. Si ocurre, recrea la **app** (no el
+     entorno) para liberar el estado; es una operación de minutos, no de horas.
 9. **Elegir bien la base de datos del preview.** Reutiliza la base de preview real
    (o una rama de ella), no un clon vacío que solo conserva el esquema. Antes de
    migrar, crea una rama de seguridad restaurable. Aplica las migraciones como tarea
@@ -99,10 +103,20 @@ evidencia; ninguna se declara terminada por haber desplegado, sino por haber pro
     de compilación no llegan al contenedor final. Un secreto que el build necesita
     (por ejemplo, un captcha) debe inyectarse también en ejecución; de lo contrario
     la app arranca y falla solo en la ruta que lo usa.
-11. **Comprobar la privacidad del preview.** Un preview alojado en un proveedor sin
-    protección perimetral es público aunque el anterior lo pareciera. El gate de
-    Vercel no viaja con la aplicación. Antes de compartir la URL, exige un gate de
-    aplicación o una restricción de ingress, y demuéstralo con una petición anónima.
+11. **Proteger el borde del preview.** Un preview alojado en un proveedor sin
+    protección perimetral es público aunque el anterior lo pareciera; el gate de
+    Vercel no viaja con la aplicación. En Azure Container Apps usa **Easy Auth con
+    Entra ID** (una app registration *single tenant* y el redirect
+    `/.auth/login/aad/callback`). Detalles que importan:
+    - ACA responde **401** con `WWW-Authenticate` en lugar de redirigir. La entrada
+      para testers es `https://<fqdn>/.auth/login/aad`, o añade un redirect en el
+      borde; no prometas un redirect que el producto no hace.
+    - Excluye `/api/health` del gate para poder verificar el servicio.
+    - El autologin de QA, si existe, se habilita **solo después** de verificar el
+      borde (una marca explícita) y nunca en producción. Cuentas por entorno
+      (dominio de QA distinto), contraseña inyectada como secreto.
+    - Demuéstralo con una petición anónima: `/` debe dar 401/302 y el endpoint de
+      login 302 al proveedor de identidad.
 12. **Preparar producción solo tras certificar el preview.** Copia restaurable,
     migraciones como tarea explícita y un único migrador, crons con su secreto
     inyectado y rollback ensayado. En producción sube `minReplicas` a 1 si el
@@ -124,6 +138,8 @@ evidencia; ninguna se declara terminada por haber desplegado, sino por haber pro
   un job completo termina en verde sobre el SHA candidato.
 - El preview responde `/api/health`, autentica una cuenta real, devuelve identidad en
   `/api/auth/me` y la matriz de navegadores pasa sobre el mismo SHA.
+- El borde está demostrado: `/` anónimo da 401/302, `/.auth/login/aad` da 302 al
+  proveedor de identidad y `/api/health` sigue accesible.
 - Las migraciones están aplicadas una sola vez; la base apunta al entorno correcto y
   existe una rama o copia de seguridad previa.
 - Una petición anónima demuestra que el preview no es público (o queda documentado

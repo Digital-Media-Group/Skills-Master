@@ -1,14 +1,14 @@
 schemaVersion: 1
 id: azure-cicd-migration
-version: 0.2.0
+version: 0.2.1
 status: experimental
 category: devops-cloud
 name:
   es: Migración de CI/CD, preview y producción a Azure
   en: CI/CD, preview and production migration to Azure
 summary:
-  es: Ordena el traslado a Azure en tres etapas (CI/CD, preview, producción) con gates de evidencia, identidad sin MFA interactivo, presupuesto anual cerrado y escala elástica dimensionada con medidas reales.
-  en: Sequences an Azure move in three stages (CI/CD, preview, production) with evidence gates, non-interactive identity, a closed annual budget and elastic scaling sized from measured peaks.
+  es: Ordena el traslado a Azure en tres etapas (CI/CD, preview, producción) con gates de evidencia, identidad sin MFA interactivo, presupuesto anual cerrado, escala elástica y borde protegido con Easy Auth y autologin de QA condicionado.
+  en: Sequences an Azure move in three stages (CI/CD, preview, production) with evidence gates, non-interactive identity, a closed annual budget, elastic scaling and an Easy Auth edge with gated QA autologin.
 tags:
   - azure
   - github-actions
